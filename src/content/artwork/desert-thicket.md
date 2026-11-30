@@ -3,6 +3,7 @@ title: "Desert Thicket (Pen & Ink Drawing)"
 artist: John Hyder
 source: john
 category: Drawings
+price: 60
 medium: ""
 dimensions: ""
 framing: ""

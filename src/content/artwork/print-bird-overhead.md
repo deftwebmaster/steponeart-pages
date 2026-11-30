@@ -3,6 +3,7 @@ title: "You Can’t Control a Bird"
 artist: John Hyder
 source: john
 category: Prints
+price: 65
 medium: ""
 dimensions: ""
 framing: ""

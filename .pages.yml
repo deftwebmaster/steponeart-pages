@@ -48,7 +48,7 @@ content:
 
       - name: price
         label: Price (USD)
-        description: Numbers only, e.g. 450. Leave empty to show "Price on request".
+        description: Use 55 to 80 for the current catalog, based on the detail in the artwork. Leave empty to show "Price on request".
         type: number
         options: { min: 0 }
 

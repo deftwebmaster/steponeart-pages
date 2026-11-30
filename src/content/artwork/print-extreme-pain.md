@@ -3,6 +3,7 @@ title: "Forward, Not Backwards"
 artist: John Hyder
 source: john
 category: Prints
+price: 75
 medium: ""
 dimensions: ""
 framing: ""

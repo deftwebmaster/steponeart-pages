@@ -3,7 +3,7 @@
 All listings are **real artwork by John Hyder**, made from the supplied photos. Most details aren't known yet, so the site shows them honestly:
 
 - **Titles** are working titles. Drawings are named "Untitled (…)" with a short description in brackets. The three digital prints are named after the words written on them. John should rename any of them in Pages CMS.
-- **Price** is empty, so the site shows "Price on request".
+- **Prices** range from $55 to $80, based on visible detail and estimated relative effort.
 - **Medium, dimensions and framing** are empty, and those rows are hidden on the artwork page until they're filled in.
 - **Availability** is set to Available for every piece.
 
@@ -29,6 +29,9 @@ While **Demo mode** is on, every page shows "Preview site: artwork titles, price
 | `clown` | Untitled (Clown) | Drawings | 20260224_232110 | |
 | `city-portrait` | Untitled (Portrait with City) | Drawings | IMG_0607 | |
 | `portrait-in-collar` | Untitled (Portrait in Open Collar) | Drawings | IMG_0668 | |
+| `ember-and-indigo` | Ember and Indigo | Paintings | 109.jpeg | $65 |
+| `landscape-within` | Landscape Within | Drawings | 127.jpeg | $80 |
+| `saxophone-in-blue` | Saxophone in Blue | Paintings | 130.jpeg | $75 |
 
 ### Held as drafts (not on the website)
 
@@ -49,7 +52,7 @@ Two of the supplied files named `.WEBP` were really JPEGs. They were saved with 
 
 ## Launch checklist
 
-1. Fill in real titles, prices, medium and dimensions in Pages CMS, and confirm the two notes above.
+1. Confirm working titles, fill in medium and dimensions in Pages CMS, and confirm the notes above.
 2. Decide on the two drafts.
 3. In **Site settings**, set the **Contact email** for inquiries.
 4. In **Site settings**, switch **Demo mode off**. This removes the notice and the `noindex` tag.

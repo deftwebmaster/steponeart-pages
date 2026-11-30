@@ -8,7 +8,7 @@ Website development was donated by [ManicWebmaster](https://manicwebmaster.com).
 
 The site is a showcase with **purchase inquiries by email**. It has no cart, no payments, no accounts and no database. It builds to plain HTML, CSS and images that any static or shared host can serve.
 
-> **Content status:** the 16 listings are John's real drawings and prints, made from the supplied photos, with working titles and no prices yet. Two more are held as drafts pending a decision. See [docs/CONTENT-STATUS.md](docs/CONTENT-STATUS.md).
+> **Content status:** the 19 public listings are John's drawings, paintings and prints, priced from $55 to $80. Two more are held as drafts. See [docs/CONTENT-STATUS.md](docs/CONTENT-STATUS.md).
 
 | Guide | For |
 | --- | --- |
@@ -101,9 +101,9 @@ reference/homepage-mockup.webp  Design reference supplied for the project
 
 `siteName`, `siteDescription`, `contactEmail`, `heroHeading`, `heroText`, `missionHeading`, `missionText`, `socialLinks[]`, `demoMode`, `demoNotice`. All of them can be edited in Pages CMS under **Site settings**.
 
-**Contact email:** no address was supplied, so it's empty. While it's empty, artwork and donate pages say plainly that online inquiries aren't open yet, and no email buttons are shown. Once an address is set, "Ask about buying this piece" opens a `mailto:` link whose subject and body contain the artwork title, artist, price and page URL. Reserved works offer only "ask to hear if it becomes available", and sold works offer no inquiry.
+**Contact email:** purchase and donation inquiries go to the address in Site settings. "Ask about buying this piece" opens a `mailto:` link whose subject and body contain the artwork title, artist, price and page URL. Reserved works offer only "ask to hear if it becomes available", and sold works offer no inquiry. If the address is empty, the artwork and donate pages say inquiries aren't open yet.
 
-**Demo mode** (`demoMode: true`, the current setting) shows the preview notice and adds `noindex, nofollow` to every page. **Production switch:** once titles and prices are final, set Demo mode off in Site settings. Pages become indexable and the notice disappears.
+**Demo mode** is off. Public pages are indexable and the preview notice is hidden. Turning Demo mode on in Site settings shows the preview notice and adds `noindex, nofollow` to every page.
 
 ## Images
 

@@ -14,7 +14,7 @@ You edit the site in **Pages CMS**, a simple editor in your web browser. You nev
 2. Fill in the essentials at the top of the form:
    - **Title**: e.g. *Hillside Church*
    - **Description**: one or two sentences about the piece
-   - **Price (USD)**: numbers only, e.g. `450`, or leave empty to show "Price on request"
+   - **Price (USD)**: use `55` to `80` for the current catalog, based on the detail in the artwork
    - **Availability**: usually *Available*
    - **Main photo** and **Main photo description** (see next section)
 3. When you create the entry, Pages CMS also shows a **filename** (web address) suggested from the title, e.g. `hillside-church.md` → `steponeart24.com/artwork/hillside-church/`. You can edit it once when creating. Don't change it later, or old links will stop working.

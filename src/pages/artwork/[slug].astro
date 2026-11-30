@@ -62,6 +62,9 @@ const reservedAsk = mailto(
 const status = data.availability.toLowerCase();
 const price = formatPrice(data.price);
 const description = `${data.title} by ${data.artist}. ${data.summary}`.slice(0, 300);
+const isJohnPrint = data.source === 'john' && data.category === 'Prints';
+const isOneOfAKind = data.source === 'john' && (data.category === 'Drawings' || data.category === 'Paintings');
+const source = isJohnPrint ? 'Art by John Hyder' : sourceLabel(data.source);
 
 const schemaAvailability: Record<string, string | undefined> = {
   Available: 'https://schema.org/InStock',
@@ -159,7 +162,7 @@ const structuredData = [
       </div>
 
       <div class="artwork__info">
-        <p class="eyebrow">{data.category} · {data.source === 'john' ? 'Original by John Hyder' : 'Donated artwork'}</p>
+        <p class="eyebrow">{data.category} · {source}</p>
         <h1>{data.title}</h1>
         <p class="artwork__artist">by {data.artist}</p>
 
@@ -209,13 +212,26 @@ const structuredData = [
           {data.medium && <div><dt>Medium</dt><dd>{data.medium}</dd></div>}
           {data.dimensions && <div><dt>Dimensions</dt><dd>{data.dimensions}</dd></div>}
           {data.framing && <div><dt>Framing</dt><dd>{data.framing}</dd></div>}
-          <div><dt>Source</dt><dd>{sourceLabel(data.source)}</dd></div>
+          <div><dt>Source</dt><dd>{source}</dd></div>
         </dl>
 
         <div class="prose description">
           <p class="lead">{data.summary}</p>
           <Content />
         </div>
+
+        {isOneOfAKind && (
+          <div class="notice edition" role="note">
+            <p><strong>One of a kind</strong></p>
+            <p>John made a single original of this piece. It can be sold only once.</p>
+          </div>
+        )}
+        {isJohnPrint && (
+          <div class="notice edition" role="note">
+            <p><strong>Art print</strong></p>
+            <p>This listing is for a print of John Hyder’s artwork.</p>
+          </div>
+        )}
 
         <aside class="helps" aria-labelledby="helps-heading">
           <h2 id="helps-heading">Where the money goes</h2>
@@ -441,6 +457,9 @@ const structuredData = [
     font-size: 1.3rem;
     line-height: 1.45;
     color: var(--text);
+  }
+  .edition {
+    margin-top: 1.25rem;
   }
   .helps {
     margin-top: 2.25rem;

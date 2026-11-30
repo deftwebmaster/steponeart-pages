@@ -3,6 +3,7 @@ title: "Further Than I Intended"
 artist: John Hyder
 source: john
 category: Prints
+price: 60
 medium: ""
 dimensions: ""
 framing: ""

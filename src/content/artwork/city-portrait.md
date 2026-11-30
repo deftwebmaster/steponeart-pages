@@ -3,6 +3,7 @@ title: "Portrait with City (Pen & Ink Drawing)"
 artist: John Hyder
 source: john
 category: Drawings
+price: 75
 medium: ""
 dimensions: ""
 framing: ""

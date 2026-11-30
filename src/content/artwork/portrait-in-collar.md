@@ -3,6 +3,7 @@ title: "Portrait in Open Collar (Pen & Ink Drawing)"
 artist: John Hyder
 source: john
 category: Drawings
+price: 65
 medium: ""
 dimensions: ""
 framing: ""

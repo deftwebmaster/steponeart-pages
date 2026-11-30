@@ -3,6 +3,7 @@ title: "Gathering (Pen & Ink Drawing)"
 artist: John Hyder
 source: john
 category: Drawings
+price: 80
 medium: ""
 dimensions: ""
 framing: ""

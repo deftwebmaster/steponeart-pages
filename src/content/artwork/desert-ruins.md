@@ -9,6 +9,7 @@ imageAlt: Pen drawing of a desert landscape with bare trees, rocky ruins and low
 artist: John Hyder
 source: john
 category: Drawings
+price: 75
 featured: true
 published: true
 dateAdded: 2026-11-14

@@ -2,7 +2,10 @@
 import { settings } from '../lib/settings';
 ---
 <footer class="site-footer container">
-  <p class="domain">StepOneArt24.com</p>
+  <div>
+    <p class="domain">StepOneArt24.com</p>
+    <p class="originals">John’s original drawings and paintings are one of a kind.</p>
+  </div>
   {
     settings.socialLinks.length > 0 && (
       <ul class="social" aria-label="Social links">
@@ -34,6 +37,11 @@ import { settings } from '../lib/settings';
   .credit {
     font-size: 0.8125rem;
     color: var(--text-soft);
+  }
+  .originals {
+    margin-top: 0.25rem;
+    font-size: 0.875rem;
+    color: var(--text-muted);
   }
   .credit a {
     color: inherit;
