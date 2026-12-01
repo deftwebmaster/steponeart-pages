@@ -235,6 +235,8 @@ test('HTTP checkout takes price only from its bound artifact and rejects cross-o
     const body = new URLSearchParams(options.body);
     assert.equal(body.get('line_items[0][price_data][unit_amount]'), '6500');
     assert.equal(body.get('line_items[0][quantity]'), '1');
+    assert.equal(body.get('allowed_payment_method_types[0]'), 'card');
+    assert.equal(body.has('payment_method_types[0]'), false);
     const id = body.get('client_reference_id');
     return Response.json(makeSession({
       client_reference_id: id, metadata: { stepone_reservation: id, stepone_artwork: artwork },

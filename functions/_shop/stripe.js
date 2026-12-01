@@ -18,7 +18,7 @@ export function sessionParams(config, item, artwork, id, expiresAt) {
   cancel.search = new URLSearchParams({ artwork, reservation: id }).toString();
   return {
     mode: 'payment',
-    payment_method_types: ['card'],
+    allowed_payment_method_types: ['card'],
     adaptive_pricing: { enabled: false },
     automatic_tax: { enabled: false },
     client_reference_id: id,
