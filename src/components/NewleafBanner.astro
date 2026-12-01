@@ -5,16 +5,22 @@ import newleafIcon from '../assets/brand/newleaf-icon.png';
 
 interface Props {
   wide?: boolean;
+  description?: string;
+  linkText?: string;
 }
 
-const { wide = false } = Astro.props;
+const {
+  wide = false,
+  description = 'A free, private recovery app by John Hyder and Matt Livingston.',
+  linkText = 'Explore Newleaf',
+} = Astro.props;
 ---
 
 <a class:list={['newleaf-banner', wide ? 'newleaf-banner--wide' : 'newleaf-banner--sidebar']} href="https://newleafapp.org/">
   <Image src={newleafIcon} alt="" width={96} height={96} format="webp" class="newleaf-banner__icon" />
   <span class="newleaf-banner__heading">Newleaf</span>
-  <span class="newleaf-banner__description">A free, private recovery app by John Hyder and Matt Livingston.</span>
-  <span class="newleaf-banner__link">Explore Newleaf <ArrowIcon /></span>
+  <span class="newleaf-banner__description">{description}</span>
+  <span class="newleaf-banner__link">{linkText} <ArrowIcon /></span>
 </a>
 
 <style>
