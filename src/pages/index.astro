@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import HeroFrame from '../components/HeroFrame.astro';
 import ArtworkBrowser from '../components/ArtworkBrowser.astro';
 import ArrowIcon from '../components/ArrowIcon.astro';
+import NewleafBanner from '../components/NewleafBanner.astro';
 import { getFeaturedArtworks } from '../lib/artwork';
 import { settings, SITE_URL } from '../lib/settings';
 
@@ -42,6 +43,10 @@ const structuredData = {
       <p><a class="text-link" href="/donate-art/">Donate artwork <ArrowIcon /></a></p>
     </div>
   </section>
+
+  <div class="container newleaf-promo">
+    <NewleafBanner wide />
+  </div>
 </Base>
 
 <style>
@@ -93,6 +98,9 @@ const structuredData = {
   }
   .mission__body p + p {
     margin-top: 1rem;
+  }
+  .newleaf-promo {
+    margin-block-start: clamp(1.5rem, 3.5vw, 2.5rem);
   }
   @media (max-width: 52rem) {
     .hero {

@@ -1,0 +1,83 @@
+---
+import { Image } from 'astro:assets';
+import ArrowIcon from './ArrowIcon.astro';
+import newleafIcon from '../assets/brand/newleaf-icon.png';
+
+interface Props {
+  wide?: boolean;
+}
+
+const { wide = false } = Astro.props;
+---
+
+<a class:list={['newleaf-banner', wide ? 'newleaf-banner--wide' : 'newleaf-banner--sidebar']} href="https://newleafapp.org/">
+  <Image src={newleafIcon} alt="" width={96} height={96} format="webp" class="newleaf-banner__icon" />
+  <span class="newleaf-banner__heading">Newleaf</span>
+  <span class="newleaf-banner__description">A free, private recovery app by John Hyder and Matt Livingston.</span>
+  <span class="newleaf-banner__link">Explore Newleaf <ArrowIcon /></span>
+</a>
+
+<style>
+  .newleaf-banner {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      'icon heading'
+      'description description'
+      'link link';
+    align-items: center;
+    gap: 0.75rem 0.625rem;
+    padding: 1rem;
+    border-radius: 0.75rem;
+    background: #316447;
+    color: #fffef3;
+    font-size: 1rem;
+    line-height: 1.45;
+    text-decoration: none;
+  }
+  .newleaf-banner--sidebar {
+    max-width: 24rem;
+    margin-block-start: 0.625rem;
+  }
+  .newleaf-banner__icon {
+    grid-area: icon;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 1px solid #8fae88;
+    border-radius: 0.375rem;
+  }
+  .newleaf-banner__heading {
+    grid-area: heading;
+    font-family: var(--font-serif);
+    font-size: 1.625rem;
+    line-height: 1.1;
+  }
+  .newleaf-banner__description {
+    grid-area: description;
+  }
+  .newleaf-banner__link {
+    grid-area: link;
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    color: #e1f2d4;
+    font-weight: 700;
+  }
+  .newleaf-banner:is(:hover, :focus-visible) .newleaf-banner__link {
+    text-decoration: underline;
+  }
+  @media (min-width: 42rem) {
+    .newleaf-banner--wide {
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      grid-template-areas:
+        'icon heading link'
+        'icon description link';
+      gap: 0.25rem 1.25rem;
+      padding: 1.25rem 1.5rem;
+    }
+    .newleaf-banner--wide .newleaf-banner__icon {
+      width: 3.5rem;
+      height: 3.5rem;
+    }
+  }
+</style>
