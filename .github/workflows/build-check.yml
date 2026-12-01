@@ -30,6 +30,7 @@ jobs:
 
       - run: npm ci
       - run: npm run check
+      - run: npm test
       # Builds dist/ and runs scripts/verify-dist.mjs (draft exclusion, links, metadata).
       - run: npm run build
 
@@ -43,4 +44,4 @@ jobs:
       - name: Summary
         run: |
           echo "### Build passed" >> "$GITHUB_STEP_SUMMARY"
-          echo "The site built and passed its checks. **Nothing was deployed** — this workflow has no hosting connected (see docs/DEPLOYMENT.md)." >> "$GITHUB_STEP_SUMMARY"
+          echo "The site built and passed its checks. Cloudflare Pages builds and publishes separately (see docs/DEPLOYMENT.md)." >> "$GITHUB_STEP_SUMMARY"

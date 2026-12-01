@@ -40,7 +40,7 @@ export async function getArtworks(): Promise<Artwork[]> {
 
 export async function getFeaturedArtworks(limit = 6): Promise<Artwork[]> {
   const all = await getArtworks();
-  const featured = all.filter((a) => a.data.featured);
+  const featured = all.filter((a) => a.data.featured && a.data.availability === 'Available');
   // Fall back to the newest available works if nothing is marked featured.
   const list = featured.length ? featured : all.filter((a) => a.data.availability === 'Available');
   return list.slice(0, limit);

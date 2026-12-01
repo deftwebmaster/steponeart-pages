@@ -19,7 +19,7 @@ const ratio = data.image.width / data.image.height;
 const fit = Math.abs(ratio / BOX_RATIO - 1) <= 0.12 ? 'cover' : 'contain';
 const status = data.availability.toLowerCase();
 ---
-<li class="card" data-category={categoryValue(data.category)} data-status={status}>
+<li class="card" data-category={categoryValue(data.category)} data-status={status} data-shop-artwork={artwork.id} data-base-status={status}>
   <div class={`card__media card__media--${fit}`}>
     <Picture
       src={data.image}
@@ -37,7 +37,7 @@ const status = data.availability.toLowerCase();
     <p class="card__artist">by {data.artist}</p>
     <p class="card__meta">
       <span class:list={['card__price', { 'card__price--request': data.price === undefined }]}>{formatPrice(data.price)}</span>
-      <span class={`card__status card__status--${status}`}>{data.availability}</span>
+      <span class={`card__status card__status--${status}`} data-shop-card-status>{data.availability}</span>
     </p>
   </div>
 </li>
@@ -47,6 +47,9 @@ const status = data.availability.toLowerCase();
     position: relative;
     display: flex;
     flex-direction: column;
+  }
+  .card[hidden] {
+    display: none;
   }
   .card__media {
     aspect-ratio: 7 / 5;

@@ -10,6 +10,7 @@ const settingsSchema = z.object({
     .trim()
     .default('')
     .refine((v) => v === '' || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v), 'Contact email does not look like an email address.'),
+  contactAddress: z.string().trim().default(''),
   heroHeading: z.string().trim().min(1),
   heroText: z.string().trim().default(''),
   missionHeading: z.string().trim().min(1),
@@ -35,3 +36,9 @@ export const settings: Settings = parsed.data;
 export const contactEmail: string | null = settings.contactEmail || null;
 
 export const SITE_URL = 'https://steponeart24.com';
+
+export const siteNavigation = [
+  { href: '/artwork/', label: 'Artwork', key: 'artwork' },
+  { href: '/our-purpose/', label: 'Our purpose', key: 'purpose' },
+  { href: '/donate-art/', label: 'Donate art', key: 'donate' },
+] as const;

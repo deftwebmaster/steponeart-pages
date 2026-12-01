@@ -28,8 +28,8 @@ const structuredData = {
     </div>
   </section>
 
-  <div class="container featured">
-    <ArtworkBrowser id="featured" heading="Available artwork" artworks={featured} showCount={false} />
+  <div class="container featured" data-available-cards>
+    <ArtworkBrowser id="featured" heading="Available artwork" artworks={featured} categoryFilter={false} showCount={false} />
     <p class="featured__more">
       <a class="text-link" href="/artwork/">See all artwork <ArrowIcon /></a>
     </p>

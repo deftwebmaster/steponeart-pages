@@ -57,12 +57,28 @@ for (const name of (await readdir(CONTENT)).filter((f) => f.endsWith('.md'))) {
 
 // GitHub Pages (Jekyll) silently drops any file or folder starting with "_".
 for (const f of files) {
+  if (relative(DIST, f) === '_routes.json') continue; // Required by Cloudflare Pages Functions.
   if (relative(DIST, f).split('/').some((part) => part.startsWith('_'))) errors.push(`Name starts with "_" (GitHub Pages would drop it): ${relative(DIST, f)}`);
 }
 
-const expected = ['index.html', 'artwork/index.html', 'our-purpose/index.html', 'donate-art/index.html', '404.html', 'sitemap.xml', 'robots.txt'];
+const expected = [
+  'index.html', 'artwork/index.html', 'our-purpose/index.html', 'donate-art/index.html',
+  '404.html', 'sitemap.xml', 'robots.txt', 'checkout-catalog.json', '_routes.json',
+  'checkout/success/index.html', 'checkout/cancel/index.html',
+];
 for (const slug of published) expected.push(`artwork/${slug}/index.html`);
 for (const p of expected) if (!existsSync(join(DIST, p))) errors.push(`Missing page: ${p}`);
+
+const checkoutCatalog = JSON.parse(texts.get(join(DIST, 'checkout-catalog.json')) ?? '{}');
+for (const [slug, entry] of Object.entries(checkoutCatalog)) {
+  if (!published.includes(slug)) errors.push(`Nonpublic artwork in checkout catalog: ${slug}`);
+  if (!Number.isInteger(entry.amount) || entry.amount < 50 || entry.amount > 99999999) {
+    errors.push(`Invalid checkout price for ${slug}`);
+  }
+  if (typeof entry.image !== 'string' || !assetNames.includes(entry.image.slice(1))) {
+    errors.push(`Missing checkout image for ${slug}`);
+  }
+}
 
 for (const [file, html] of texts) {
   if (!file.endsWith('.html')) continue;

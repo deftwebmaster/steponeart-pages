@@ -1,6 +1,6 @@
 # Editing the Step One Art website
 
-You edit the site in **Pages CMS**, a simple editor in your web browser. You never need to touch code. Every time you click **Save**, the change is stored, and the website updates a few minutes later once publishing is connected.
+Edit the site in **Pages CMS**. After you click **Save**, Cloudflare builds the website from your changes.
 
 ## Log in
 
@@ -41,6 +41,10 @@ You edit the site in **Pages CMS**, a simple editor in your web browser. You nev
 ## Change a price
 
 Open **Artwork**, click the piece, change **Price (USD)**, and click **Save**.
+
+## Sell through Stripe
+
+Once online payments are enabled, publish a piece as **Available** with its price. The website creates its Stripe checkout automatically. After a successful payment, use the buyer’s email in Stripe to arrange Dallas pickup. The site marks the piece sold automatically. With CMS sync enabled, its **Availability** field also changes to **Sold**.
 
 ## Mark a piece reserved or sold
 

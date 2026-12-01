@@ -2,18 +2,19 @@
 
 A static artwork showcase for Step One Art, a project by John Hyder in Dallas, Texas. John sells artwork he makes and artwork donated by others, and the proceeds help pay rent for residents of sober living.
 
-> **Wording rule:** the site must not name any specific sober living organization or club. Describe the beneficiaries only as "residents of sober living".
+> **Mission wording** uses "residents of sober living" across the site. The Our Purpose page names the Dallas 24 Hour Club and explains that John runs Step One Art independently of the Club.
 
 Website development was donated by [ManicWebmaster](https://manicwebmaster.com).
 
-The site is a showcase with **purchase inquiries by email**. It has no cart, no payments, no accounts and no database. It builds to plain HTML, CSS and images that any static or shared host can serve.
+The site builds to static HTML, CSS and images. Purchase inquiries work by email. When configured on Cloudflare Pages, eligible listings also support single-item Stripe Checkout for Dallas pickup, using Pages Functions and D1 inventory. [Stripe setup and testing](docs/STRIPE-SETUP.md)
 
 > **Content status:** the 19 public listings are John's drawings, paintings and prints, priced from $55 to $80. Two more are held as drafts. See [docs/CONTENT-STATUS.md](docs/CONTENT-STATUS.md).
 
 | Guide | For |
 | --- | --- |
 | [docs/EDITING-GUIDE.md](docs/EDITING-GUIDE.md) | John: add artwork, upload photos, change a price, mark a piece sold |
-| [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) | Connecting a host so CMS saves publish automatically |
+| [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) | How CMS saves deploy to Cloudflare Pages |
+| [docs/STRIPE-SETUP.md](docs/STRIPE-SETUP.md) | Stripe sandbox, D1 setup, and the release checklist |
 | [docs/CONTENT-STATUS.md](docs/CONTENT-STATUS.md) | What's real, what still needs details, the held drafts, and the launch checklist |
 
 ---
@@ -37,6 +38,7 @@ npm run dev        # local dev server at http://localhost:4321
 npm run build      # production build into dist/, then scripts/verify-dist.mjs
 npm run preview    # serve dist/ with Astro
 npm run check      # TypeScript/Astro diagnostics
+npm test           # Payment and inventory tests (uses local SQLite and Stripe fixtures)
 node scripts/serve-dist.mjs   # serve dist/ like a plain static host (with 404 page)
 ```
 
@@ -99,7 +101,7 @@ reference/homepage-mockup.webp  Design reference supplied for the project
 
 ### Site settings (`src/data/settings.json`)
 
-`siteName`, `siteDescription`, `contactEmail`, `heroHeading`, `heroText`, `missionHeading`, `missionText`, `socialLinks[]`, `demoMode`, `demoNotice`. All of them can be edited in Pages CMS under **Site settings**.
+`siteName`, `siteDescription`, `contactEmail`, `contactAddress`, `heroHeading`, `heroText`, `missionHeading`, `missionText`, `socialLinks[]`, `demoMode`, `demoNotice`. All of them can be edited in Pages CMS under **Site settings**.
 
 **Contact email:** purchase and donation inquiries go to the address in Site settings. "Ask about buying this piece" opens a `mailto:` link whose subject and body contain the artwork title, artist, price and page URL. Reserved works offer only "ask to hear if it becomes available", and sold works offer no inquiry. If the address is empty, the artwork and donate pages say inquiries aren't open yet.
 
@@ -139,7 +141,7 @@ Every save in Pages CMS is a commit to the repository. **That commit does not up
 
 `dist/` is a host-neutral static folder: plain `index.html` files in directories, fingerprinted assets in `assets/` (deliberately not `_astro/`, which GitHub Pages' Jekyll step would drop), `404.html`, `sitemap.xml`, `robots.txt`, and a `.htaccess` used only by Apache shared hosting.
 
-`.github/workflows/build-check.yml` runs on every push to `main` (so on every CMS save) and on pull requests. It installs, type-checks, builds and verifies the site, and keeps `dist/` as a downloadable artifact for 14 days. **It does not deploy**, and its summary says so. The hosting destination isn't decided yet. [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) explains how to connect automatic publishing.
+`.github/workflows/build-check.yml` runs on every push to `main` and on pull requests. It installs dependencies, checks types, tests payments, builds the site, and keeps `dist/` as an artifact for 14 days. The Git-connected Cloudflare Pages project publishes separately. [Deployment](docs/DEPLOYMENT.md)
 
 ## Backups
 

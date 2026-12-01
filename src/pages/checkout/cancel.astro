@@ -1,0 +1,52 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base title="Checkout canceled" noindex>
+  <meta slot="head" name="referrer" content="no-referrer" />
+  <div class="container">
+    <header class="page-head">
+      <h1>Checkout canceled</h1>
+    </header>
+    <hr class="rule" />
+    <div class="prose section">
+      <p data-cancel-status role="status">You’ve left Stripe Checkout. An open reservation will expire automatically.</p>
+      <p><a class="text-link" data-return-to-artwork href="/artwork/">Back to the artwork</a></p>
+    </div>
+  </div>
+</Base>
+
+<script>
+  import { checkoutJson, checkoutToken, forgetCheckout } from '../../scripts/checkout-client';
+
+  const params = new URL(location.href).searchParams;
+  const artwork = params.get('artwork');
+  const reservation = params.get('reservation');
+  const message = document.querySelector<HTMLElement>('[data-cancel-status]');
+  const back = document.querySelector<HTMLAnchorElement>('[data-return-to-artwork]');
+
+  async function release(artworkId: string, reservationId: string, token: string, status: HTMLElement) {
+    status.textContent = 'Checking your reservation…';
+    try {
+      const result = await checkoutJson('/api/checkout/cancel', { reservation: reservationId, token });
+      if (result.state === 'closed') {
+        forgetCheckout(artworkId);
+        status.textContent = 'Your checkout was canceled and the reservation was released.';
+        return;
+      }
+      if (result.state === 'paid') {
+        forgetCheckout(artworkId);
+        status.textContent = 'Stripe confirmed your payment before you left. Check your email for the receipt.';
+        return;
+      }
+    } catch {
+      // A network error does not release the reservation.
+    }
+    status.textContent = 'We couldn’t confirm the cancellation yet. An open reservation will expire automatically.';
+  }
+
+  if (artwork && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(artwork)) {
+    if (back) back.href = '/artwork/' + artwork + '/';
+    const token = checkoutToken(artwork);
+    if (reservation && token && message) void release(artwork, reservation, token, message);
+  }
+</script>

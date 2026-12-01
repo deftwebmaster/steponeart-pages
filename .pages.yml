@@ -192,6 +192,10 @@ content:
         pattern:
           regex: "^$|^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"
           message: Enter a full email address, or leave empty.
+      - name: contactAddress
+        label: Contact address
+        description: Public address shown in the website footer. Leave empty to hide it.
+        type: text
       - name: heroHeading
         label: Homepage heading
         type: string

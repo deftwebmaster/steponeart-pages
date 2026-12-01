@@ -6,9 +6,9 @@
 John edits in Pages CMS ──► commit to GitHub (main) ──► host builds `npm run build` ──► dist/ goes live
 ```
 
-Pages CMS only commits to GitHub. **Something has to build and upload the site after each commit.** The repository already has a **build check** (`.github/workflows/build-check.yml`) that builds and verifies every commit, but it **does not deploy**. No hosting account has been created or connected yet.
+Pages CMS saves commit files to GitHub. The existing Cloudflare Pages project `steponeart-pages` builds `main` into production at `steponeart24.com`. Branch previews are enabled. GitHub Actions builds and verifies commits independently.
 
-Choose **one** of the options below when the hosting destination is decided. Each one rebuilds the site automatically after every CMS save.
+The Stripe integration uses Cloudflare Pages Functions and a D1 binding. See the [Stripe setup and approval checklist](STRIPE-SETUP.md). The static build can also be hosted elsewhere with email inquiries.
 
 Build settings for any host:
 
@@ -19,16 +19,9 @@ Build settings for any host:
 | Output folder | `dist` |
 | Node version | 24 (from `.nvmrc`; at least 22.23.4) |
 
-## Option A: Git-connected static host (simplest)
+## Cloudflare Pages
 
-Hosts such as **Cloudflare Pages** or **Netlify** watch the GitHub repo and build on every commit:
-
-1. Create the account (owner's decision), choose "Import from Git", and pick this repository.
-2. Enter the build settings above. Set the env var `NODE_VERSION=24` if the host doesn't read `.nvmrc`.
-3. Deploy, then add the custom domain `steponeart24.com` and follow the host's DNS instructions.
-4. Both hosts serve `404.html` automatically for missing pages.
-
-The existing build-check workflow can stay as an extra safety net.
+The production branch is `main`, the build root is the repository root, and the output directory is `dist`. The project serves `404.html` for missing pages. Leave production payments off until the sandbox checklist passes and release is approved.
 
 ## Option B: Existing shared hosting (cPanel, Apache, SFTP)
 

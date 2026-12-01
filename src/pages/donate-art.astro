@@ -45,13 +45,13 @@ const body = [
         </ul>
         <h2>What happens next</h2>
         <p>
-          Each piece is considered individually, and not every submission can be accepted. Please don’t send or drop off artwork until
-          you’ve heard that it can be taken.
+          John reviews each offer individually. Once he confirms he can accept your piece, he’ll arrange a handoff in Dallas.
         </p>
         <p>
           If a piece is accepted, it’s listed on this site as donated artwork, and the proceeds from its sale help pay rent for residents of
           sober living.
         </p>
+        <p>Artwork can take time to sell. If you’d like an unsold piece back, email John to arrange its return.</p>
         <h2>A note on taxes</h2>
         <p>
           Step One Art doesn’t provide tax receipts or advice, and contributing a piece shouldn’t be assumed to be tax deductible.
@@ -60,6 +60,11 @@ const body = [
       <aside class="side" aria-label="Contact">
         <h2 class="side__heading">Ask about contributing</h2>
         <ContactBlock subject="Artwork donation inquiry" body={body} label="Email about a piece" />
+        <section class="money-donation" data-money-donation hidden>
+          <h2 class="side__heading">Give a monetary donation</h2>
+          <p>Choose an amount to help pay rent for residents of sober living.</p>
+          <p><a class="button" data-donation-link>Give through Stripe</a></p>
+        </section>
       </aside>
     </div>
   </div>
@@ -82,6 +87,14 @@ const body = [
   .side__heading {
     font-size: 1.35rem;
     margin-bottom: 1rem;
+  }
+  .money-donation {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+  }
+  .money-donation p + p {
+    margin-top: 0.75rem;
   }
   @media (max-width: 48rem) {
     .layout {

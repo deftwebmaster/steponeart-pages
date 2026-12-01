@@ -15,3 +15,5 @@ featured: false
 published: true
 dateAdded: 2026-11-13
 ---
+
+**Edition of one.** John can sign this print on request.

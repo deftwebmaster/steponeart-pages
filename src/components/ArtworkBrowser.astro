@@ -15,6 +15,7 @@ interface Props {
   id: string;
   artworks: Artwork[];
   heading: string;
+  categoryFilter?: boolean;
   /** Show the Available / Reserved / Sold / All filter. */
   statusFilter?: boolean;
   defaultStatus?: 'available' | 'all';
@@ -29,6 +30,7 @@ const {
   id,
   artworks,
   heading,
+  categoryFilter = true,
   statusFilter = false,
   defaultStatus = 'all',
   headingLevel = 'h2',
@@ -38,7 +40,7 @@ const {
 } = Astro.props;
 
 const Heading = headingLevel;
-const categories = categoriesOf(artworks);
+const categories = categoryFilter ? categoriesOf(artworks) : [];
 const statuses = [
   { value: 'available', label: 'Available' },
   { value: 'reserved', label: 'Reserved' },
@@ -53,7 +55,7 @@ const css = [
     (c) =>
       `${scope}:has(input[name="category"][value="${c.value}"]:checked) .card:not([data-category="${c.value}"]){display:none}`,
   ),
-  ...statuses
+  ...(statusFilter ? statuses : [])
     .filter((s) => s.value !== 'all')
     .map(
       (s) =>
@@ -62,17 +64,18 @@ const css = [
 ].join('\n');
 
 const showCategoryFilter = categories.length > 1;
+const hasFilters = showCategoryFilter || statusFilter;
 const cardHeading = headingLevel === 'h1' ? 'h2' : 'h3';
 ---
 <section class="browser" data-browser={id} data-sync-url={syncUrl ? '' : undefined} data-default-status={defaultStatus} aria-labelledby={`${id}-heading`}>
   <style is:inline set:html={css}></style>
-  <div class="browser__head">
+  <div class:list={['browser__head', { 'browser__head--filtered': hasFilters }]}>
     <div class="browser__title">
       <Heading id={`${id}-heading`} class={headingLevel === 'h1' ? 'browser__h1' : 'browser__h2'}>{heading}</Heading>
       {intro && <p class="browser__intro">{intro}</p>}
     </div>
     {
-      (showCategoryFilter || statusFilter) && (
+      hasFilters && (
         <form class="filters" aria-label="Filter artwork" action="" method="get">
           {showCategoryFilter && (
             <fieldset class="tabs">
@@ -107,7 +110,7 @@ const cardHeading = headingLevel === 'h1' ? 'h2' : 'h3';
 
   <div class:list={['browser__bar', { 'browser__bar--quiet': !showCount }]}>
     <p class:list={['browser__count', { 'visually-hidden': !showCount }]} aria-live="polite" data-count></p>
-    <button class="browser__reset" type="button" data-reset hidden>Reset filters</button>
+    {hasFilters && <button class="browser__reset" type="button" data-reset hidden>Reset filters</button>}
   </div>
 
   {
@@ -124,7 +127,7 @@ const cardHeading = headingLevel === 'h1' ? 'h2' : 'h3';
 
   <div class="empty" data-empty hidden>
     <p data-empty-text>Nothing matches these filters right now.</p>
-    <button class="button button--quiet" type="button" data-reset>Show all available work</button>
+    {hasFilters && <button class="button button--quiet" type="button" data-reset>Show all available work</button>}
   </div>
 </section>
 
@@ -143,9 +146,10 @@ const cardHeading = headingLevel === 'h1' ? 'h2' : 'h3';
     const syncUrl = root.hasAttribute('data-sync-url');
     const defaults: Filters = { category: 'all', status: root.dataset.defaultStatus ?? 'all' };
     const hasStatus = !!root.querySelector('input[name="status"]');
-    if (!form || cards.length === 0) continue;
+    if (cards.length === 0) continue;
 
     const read = (): Filters => {
+      if (!form) return defaults;
       const data = new FormData(form);
       return {
         category: String(data.get('category') ?? 'all'),
@@ -157,6 +161,7 @@ const cardHeading = headingLevel === 'h1' ? 'h2' : 'h3';
       root.querySelector(`input[name="${name}"][value="${CSS.escape(value)}"] + span`)?.textContent?.trim() ?? value;
 
     const set = (f: Filters) => {
+      if (!form) return;
       for (const [name, value] of Object.entries(f)) {
         const input = form.querySelector<HTMLInputElement>(`input[name="${name}"][value="${CSS.escape(value)}"]`);
         if (input) input.checked = true;
@@ -167,7 +172,7 @@ const cardHeading = headingLevel === 'h1' ? 'h2' : 'h3';
       const f = read();
       const visible = cards.filter(
         (c) =>
-          (f.category === 'all' || c.dataset.category === f.category) &&
+          !c.hidden && (f.category === 'all' || c.dataset.category === f.category) &&
           (f.status === 'all' || c.dataset.status === f.status),
       );
       const isDefault = f.category === defaults.category && f.status === defaults.status;
@@ -209,13 +214,14 @@ const cardHeading = headingLevel === 'h1' ? 'h2' : 'h3';
       });
     }
 
-    form.addEventListener('change', update);
-    form.addEventListener('submit', (e) => e.preventDefault());
+    form?.addEventListener('change', update);
+    document.addEventListener('shop:inventory', update);
+    form?.addEventListener('submit', (e) => e.preventDefault());
     resets.forEach((b) =>
       b.addEventListener('click', () => {
         set(defaults);
         update();
-        form.querySelector<HTMLInputElement>('input:checked')?.focus();
+        form?.querySelector<HTMLInputElement>('input:checked')?.focus();
       }),
     );
     update();
@@ -383,7 +389,7 @@ const cardHeading = headingLevel === 'h1' ? 'h2' : 'h3';
       flex-direction: column;
       align-items: stretch;
     }
-    .browser__title {
+    .browser__head--filtered .browser__title {
       padding-bottom: 0;
     }
     .filters {

@@ -1,0 +1,14 @@
+# Copy to .dev.vars for local testing. Replace the two Stripe placeholders.
+STRIPE_MODE=test
+CHECKOUT_ORIGIN=http://localhost:8788
+CHECKOUT_ENABLED=true
+STRIPE_SECRET_KEY=sk_test_REPLACE_ME
+STRIPE_WEBHOOK_SECRET=whsec_REPLACE_ME
+
+# Optional reusable custom-amount link from the same Stripe sandbox.
+DONATIONS_ENABLED=false
+STRIPE_DONATION_LINK=
+
+# Leave empty unless testing CMS write-back on a dedicated sandbox branch.
+CMS_SYNC_BRANCH=
+CMS_GITHUB_TOKEN=

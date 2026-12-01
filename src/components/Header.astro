@@ -1,17 +1,12 @@
 ---
 import { Image } from 'astro:assets';
 import mark from '../assets/brand/mark-mountains.png';
-import { settings } from '../lib/settings';
+import { settings, siteNavigation } from '../lib/settings';
 
 interface Props {
   current?: 'artwork' | 'purpose' | 'donate';
 }
 const { current } = Astro.props;
-const links = [
-  { href: '/artwork/', label: 'Artwork', key: 'artwork' },
-  { href: '/our-purpose/', label: 'Our purpose', key: 'purpose' },
-  { href: '/donate-art/', label: 'Donate art', key: 'donate' },
-] as const;
 
 // "Step One Art" gets its middle word set in italic; any other name is shown as-is.
 const words = settings.siteName.split(' ');
@@ -30,7 +25,7 @@ const styled = words.length === 3;
   <nav aria-label="Main">
     <ul>
       {
-        links.map((link) => (
+        siteNavigation.map((link) => (
           <li>
             <a href={link.href} aria-current={current === link.key ? 'page' : undefined}>
               {link.label}

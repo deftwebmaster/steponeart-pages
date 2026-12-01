@@ -1,60 +1,93 @@
 ---
-import { settings } from '../lib/settings';
+import { contactEmail, settings, siteNavigation } from '../lib/settings';
+
+const year = new Date().getUTCFullYear();
 ---
 <footer class="site-footer container">
-  <div>
-    <p class="domain">StepOneArt24.com</p>
-    <p class="originals">John’s original drawings and paintings are one of a kind.</p>
-  </div>
-  {
-    settings.socialLinks.length > 0 && (
-      <ul class="social" aria-label="Social links">
-        {settings.socialLinks.map((s) => (
-          <li>
-            <a href={s.url} rel="noopener">{s.label}</a>
-          </li>
-        ))}
+  <div class="footer-main">
+    <div>
+      <p class="domain"><a href="/">StepOneArt24.com</a></p>
+      <p class="originals">John’s original drawings and paintings are one of a kind.</p>
+    </div>
+    {(settings.contactAddress || contactEmail) && (
+      <address class="contact">
+        {settings.contactAddress && <p class="street">{settings.contactAddress}</p>}
+        {contactEmail && <p><a href={`mailto:${contactEmail}`}>{contactEmail}</a></p>}
+      </address>
+    )}
+    <nav aria-label="Footer">
+      <ul class="links">
+        {siteNavigation.map(({ href, label }) => <li><a href={href}>{label}</a></li>)}
       </ul>
-    )
-  }
-  <p class="credit">
-    Website donated by <a href="https://manicwebmaster.com">ManicWebmaster</a>
-  </p>
+    </nav>
+  </div>
+  <div class="footer-bottom">
+    <p>© {year} {settings.siteName}</p>
+    {
+      settings.socialLinks.length > 0 && (
+        <ul class="links" aria-label="Social links">
+          {settings.socialLinks.map((s) => (
+            <li>
+              <a href={s.url} rel="noopener">{s.label}</a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+    <p>Website donated by <a href="https://manicwebmaster.com">ManicWebmaster</a></p>
+  </div>
 </footer>
 
 <style>
   .site-footer {
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
+    padding-block: 1.4rem 2.5rem;
+    border-top: 1px solid var(--line-strong);
+  }
+  .footer-main,
+  .footer-bottom {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
     justify-content: space-between;
-    gap: 0.5rem 2rem;
-    margin-top: clamp(2.5rem, 5vw, 3.5rem);
-    padding-block: 1.4rem 2.5rem;
-    border-top: 1px solid var(--line-strong);
-    font-size: 1rem;
+    gap: 1rem 2rem;
   }
-  .credit {
-    font-size: 0.8125rem;
-    color: var(--text-soft);
+  .domain a {
+    text-decoration: none;
+  }
+  .domain a:hover {
+    text-decoration: underline;
   }
   .originals {
     margin-top: 0.25rem;
     font-size: 0.875rem;
     color: var(--text-muted);
   }
-  .credit a {
-    color: inherit;
+  .contact {
+    font-size: 0.9375rem;
+    font-style: normal;
+    color: var(--text-muted);
+    overflow-wrap: anywhere;
   }
-  .social {
+  .street {
+    white-space: pre-line;
+  }
+  .links {
     display: flex;
-    gap: 1.25rem;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
     list-style: none;
     margin: 0;
     padding: 0;
+  }
+  nav {
     font-size: 0.9375rem;
   }
-  .social a {
-    color: var(--text-muted);
+  .footer-bottom {
+    margin-top: 1.25rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--line);
+    font-size: 0.8125rem;
+    color: var(--text-soft);
   }
 </style>

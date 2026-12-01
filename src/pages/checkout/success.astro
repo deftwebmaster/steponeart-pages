@@ -1,0 +1,58 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base title="Purchase confirmation" noindex>
+  <meta slot="head" name="referrer" content="no-referrer" />
+  <div class="container">
+    <header class="page-head">
+      <h1>Purchase confirmation</h1>
+    </header>
+    <hr class="rule" />
+    <div class="prose section">
+      <p data-purchase-status role="status">Checking your payment…</p>
+      <p data-pickup-details hidden>John will email you to arrange pickup in Dallas.</p>
+      <p><a class="text-link" href="/artwork/">Back to the artwork</a></p>
+      <noscript><p>Enable JavaScript or check your Stripe receipt for payment details.</p></noscript>
+    </div>
+  </div>
+</Base>
+
+<script>
+  import { checkoutJson } from '../../scripts/checkout-client';
+
+  const session = new URL(location.href).searchParams.get('session_id');
+  const message = document.querySelector<HTMLElement>('[data-purchase-status]');
+  const pickup = document.querySelector<HTMLElement>('[data-pickup-details]');
+
+  async function checkPayment(id: string, status: HTMLElement) {
+    for (let attempt = 0; attempt < 8; attempt += 1) {
+      try {
+        const query = new URLSearchParams({ session_id: id });
+        const result = await checkoutJson('/api/checkout/status?' + query);
+        if (result.state === 'paid') {
+          status.textContent = result.test
+            ? 'Test payment confirmed.'
+            : 'Payment confirmed. Thank you for supporting Step One Art.';
+          if (pickup) pickup.hidden = result.test === true;
+          return;
+        }
+        if (result.state === 'closed') {
+          status.textContent = 'This checkout closed before payment was confirmed.';
+          return;
+        }
+      } catch {
+        // A network error does not change the payment state.
+      }
+      await new Promise((resolve) => setTimeout(resolve, 2000));
+    }
+    status.textContent = 'We’re still confirming this payment. Check your Stripe receipt or refresh this page in a moment.';
+  }
+
+  if (message) {
+    if (session && /^cs_(test|live)_[A-Za-z0-9]{1,180}$/.test(session)) {
+      void checkPayment(session, message);
+    } else {
+      message.textContent = 'Open this page from Stripe Checkout to see your payment status.';
+    }
+  }
+</script>

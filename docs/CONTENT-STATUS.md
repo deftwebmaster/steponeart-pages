@@ -61,4 +61,4 @@ Two of the supplied files named `.WEBP` were really JPEGs. They were saved with 
 
 ## Wording rule
 
-The site never names a specific sober living organization. Describe the cause only as helping pay rent for residents of sober living.
+Describe the cause across the site as helping pay rent for residents of sober living. The Our Purpose page names the Dallas 24 Hour Club and explains that Step One Art is independent of the Club.
