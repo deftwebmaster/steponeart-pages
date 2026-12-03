@@ -4,6 +4,7 @@
  * Input:  src/assets/brand/source/step-one-art-logo-original.jpg (supplied file, white background)
  * Output: src/assets/brand/step-one-art-logo.png  — trimmed, white made transparent
  *         src/assets/brand/mark-mountains.png     — the logo's mountain drawing, used as the header mark
+ *         public/ shortcut icons                 — the full logo on white
  *
  * The artwork and lettering are not altered: the white paper becomes
  * transparency so the logo can sit on the cream mat in the hero frame.
@@ -57,4 +58,24 @@ console.log(`wrote ${output} (${info.width}x${info.height})`);
     .png({ compressionLevel: 9 })
     .toFile('src/assets/brand/mark-mountains.png');
   console.log('wrote src/assets/brand/mark-mountains.png');
+}
+
+const shortcutIcons = [
+  { file: 'apple-touch-icon.png', size: 180, padding: 12 },
+  { file: 'home-screen-192.png', size: 192, padding: 13 },
+  { file: 'home-screen-512.png', size: 512, padding: 35 },
+  // Keep all the artwork within Android's circular safe zone.
+  { file: 'home-screen-maskable-512.png', size: 512, padding: 100 },
+];
+
+for (const { file, size, padding } of shortcutIcons) {
+  const logoSize = size - 2 * padding;
+  const background = '#ffffff';
+  await sharp(output)
+    .resize(logoSize, logoSize, { fit: 'contain', background })
+    .flatten({ background })
+    .extend({ top: padding, bottom: padding, left: padding, right: padding, background })
+    .png({ compressionLevel: 9 })
+    .toFile(`public/${file}`);
+  console.log(`wrote public/${file} (${size}x${size})`);
 }
